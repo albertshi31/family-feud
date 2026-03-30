@@ -1,0 +1,60 @@
+{
+  "teams": [
+    {
+      "name": "Team A",
+      "score": 0
+    },
+    {
+      "name": "Team B",
+      "score": 0
+    }
+  ],
+  "current_question_index": 1,
+  "questions": [
+    {
+      "question": "who do you like?",
+      "answers": [
+        {
+          "text": "me",
+          "points": 5
+        },
+        {
+          "text": "you",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "question": "who do i like",
+      "answers": [
+        {
+          "text": "m",
+          "points": 1
+        },
+        {
+          "text": "m",
+          "points": 1
+        },
+        {
+          "text": "m",
+          "points": 1
+        },
+        {
+          "text": "m",
+          "points": 1
+        },
+        {
+          "text": "m",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "revealed_answers": [
+    0
+  ],
+  "strikes": 0,
+  "round_points": 1,
+  "faceoff_team": 0,
+  "buzzing_enabled": false
+}

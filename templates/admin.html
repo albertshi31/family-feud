@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app app-admin">
+  <header class="app-header">
+    <h1>Family Feud Vibe – Admin</h1>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span class="badge">Control Room</span>
+      <a href="{{ url_for('admin_logout') }}" class="btn small" style="text-decoration: none;">Logout</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Teams</h2>
+      <form id="teams-form">
+        <div class="field-row">
+          <label>Team 1</label>
+          <input type="text" name="team1_name" placeholder="Team 1" />
+          <input type="number" name="team1_score" placeholder="Score" value="0" />
+        </div>
+        <div class="field-row">
+          <label>Team 2</label>
+          <input type="text" name="team2_name" placeholder="Team 2" />
+          <input type="number" name="team2_score" placeholder="Score" value="0" />
+        </div>
+        <button type="button" id="save-setup" class="btn primary">
+          Save Setup
+        </button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Questions</h2>
+      <div class="field-row">
+        <label for="question-selector">Select Question:</label>
+        <select id="question-selector"></select>
+        <button type="button" id="add-question" class="btn ghost">
+          + Add Question
+        </button>
+      </div>
+      <div id="questions-container"></div>
+      <button type="button" id="push-questions" class="btn primary">
+        Push Questions to Game
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Live Round</h2>
+      <div class="field-row">
+        <label for="current-question-select">Current Question</label>
+        <select id="current-question-select"></select>
+        <button id="use-question" class="btn small">Use</button>
+      </div>
+
+      <div id="live-answers"></div>
+
+      <div class="round-meta">
+        <div>Round Points: <span id="round-points">0</span></div>
+        <div>Strikes: <span id="strike-count">0</span></div>
+      </div>
+
+      <div class="button-row">
+        <button id="strike-btn" class="btn danger" onclick="playSound('face_off_strike')">Strike</button>
+        <button id="clear-strikes-btn" class="btn ghost small">
+          Clear Strikes
+        </button>
+      </div>
+
+      <div class="buzz-controls">
+        <div class="buzz-status">
+          <span>Buzzing: <strong id="buzz-status-text">Disabled</strong></span>
+        </div>
+        <div class="button-row">
+          <button id="enable-buzz-btn" class="btn success small">Enable Buzzing</button>
+          <button id="disable-buzz-btn" class="btn danger small">Disable Buzzing</button>
+        </div>
+      </div>
+      <div id="buzz-notification" class="buzz-notification" style="display: none;">
+        <strong>🚨 BUZZ IN! 🚨</strong>
+        <p>Someone buzzed in!</p>
+      </div>
+
+      <div class="button-row">
+        <button class="btn success" data-award-team="0">
+          Award Round → Team 1
+        </button>
+        <button class="btn success" data-award-team="1">
+          Award Round → Team 2
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sounds</h2>
+      <div class="button-row">
+        <button class="btn small" onclick="playSound('clap')">Clap</button>
+
+        <button class="btn small" onclick="playSound('face_off_intro')">Face Off Intro</button>
+        <button class="btn small" onclick="playSound('face_off_buzz_in')">Face Off Buzz In</button>
+
+        <button class="btn small" onclick="playSound('face_off_correct_ans')">Correct Answer</button>
+        <button class="btn small" onclick="playSound('face_off_strike')">Strike</button>
+        <button class="btn small" onclick="playSound('face_off_duplicate_ans')">Duplicate Answer</button>
+        <button class="btn small" onclick="playSound('face_off_reveal')">Reveal</button>
+        
+        <button class="btn small" onclick="playSound('fast_money_intro')">Fast Money Intro</button>
+        <button class="btn small" onclick="playSound('fast_money_you_said')">Fast Money You Said</button>
+        <button class="btn small" onclick="playSound('fast_money_ding')">Fast Money Ding</button>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.__FFV_ADMIN__ = true;
+</script>
+{% endblock %}
+
+

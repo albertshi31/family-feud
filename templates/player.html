@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app app-player">
+  <header class="app-header">
+    <h1>Family Feud Vibe</h1>
+  </header>
+
+  <main class="player-layout">
+    <section class="player-question">
+      <div id="player-question-text" class="question-text">
+        Waiting for host...
+      </div>
+    </section>
+
+    <section class="player-answers" id="player-answers"></section>
+
+    <section class="player-footer">
+      <div class="scores" id="player-scores"></div>
+      <div class="round-info">
+        <span>Round Points: <span id="player-round-points">0</span></span>
+        <span>Strikes: <span id="player-strikes">0</span></span>
+      </div>
+      <div class="buzz-section">
+        <button id="buzz-in-btn" class="btn buzz-btn" disabled>
+          🚨 BUZZ IN 🚨
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <audio id="sound-start" src="{{ url_for('static', filename='sounds/start.mp3') }}"></audio>
+  <audio id="sound-reveal" src="{{ url_for('static', filename='sounds/reveal.mp3') }}"></audio>
+  <audio id="sound-strike" src="{{ url_for('static', filename='sounds/strike.mp3') }}"></audio>
+  <audio id="sound-good" src="{{ url_for('static', filename='sounds/good.mp3') }}"></audio>
+</div>
+{% endblock %}
+
+
